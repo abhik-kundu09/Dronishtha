@@ -3,17 +3,13 @@ const crypto = require('crypto');
 const { createClient } = require('@supabase/supabase-js');
 
 function verifySession(req) {
-  const cookies = (req.headers.cookie || '')
-    .split(';')
-    .map(c => c.trim());
+  const cookies = (req.headers.cookie || '').split(';').map(c => c.trim());
 
   const session = cookies
     .find(c => c.startsWith('site_session='))
-    ?.split('=')
-    .slice(1)
-    .join('=');
+    ?.slice('site_session='.length);
 
-  if (!session) return false;
+  if (!session || !process.env.SESSION_SECRET) return false;
 
   const [payload, signature] = session.split('.');
   if (!payload || !signature) return false;
@@ -34,7 +30,6 @@ function verifySession(req) {
     const data = JSON.parse(
       Buffer.from(payload, 'base64url').toString()
     );
-
     return data.expires > Date.now();
   } catch {
     return false;
@@ -51,6 +46,11 @@ module.exports = async (req, res) => {
   }
 
   try {
+    if (!process.env.SUPABASE_URL ||
+        !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+      throw new Error('Missing Supabase environment variables');
+    }
+
     const supabase = createClient(
       process.env.SUPABASE_URL,
       process.env.SUPABASE_SERVICE_ROLE_KEY
@@ -60,15 +60,18 @@ module.exports = async (req, res) => {
     const expiry = 6 * 60 * 60;
 
     const [photo, music] = await Promise.all([
-      supabase.storage.from(bucket)
-        .createSignedUrl('photo.jpg', expiry),
-
-      supabase.storage.from(bucket)
-        .createSignedUrl('bg-music.mp3', expiry)
+      supabase.storage.from(bucket).createSignedUrl('photo.jpg', expiry),
+      supabase.storage.from(bucket).createSignedUrl('bg-music.mp3', expiry)
     ]);
 
-    if (photo.error || music.error) {
-      throw new Error('Could not generate asset URLs');
+    if (photo.error) {
+      console.error('Photo error:', photo.error.message);
+      throw new Error('Photo signing failed: ' + photo.error.message);
+    }
+
+    if (music.error) {
+      console.error('Music error:', music.error.message);
+      throw new Error('Music signing failed: ' + music.error.message);
     }
 
     return res.status(200).json({
@@ -80,7 +83,7 @@ module.exports = async (req, res) => {
     console.error('Asset access error:', error.message);
 
     return res.status(500).json({
-      error: 'Unable to load assets'
+      error: 'Unable to load private assets'
     });
   }
 };
