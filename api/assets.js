@@ -60,8 +60,8 @@ module.exports = async (req, res) => {
     const expiry = 6 * 60 * 60;
 
     const [photo, music] = await Promise.all([
-      supabase.storage.from(bucket).createSignedUrl('photo.jpg', expiry),
-      supabase.storage.from(bucket).createSignedUrl('bg-music.mp3', expiry)
+      supabase.storage.from(bucket).createSignedUrl('photo.png', expiry),
+      supabase.storage.from(bucket).createSignedUrl('song.mp3', expiry)
     ]);
 
     if (photo.error) {
