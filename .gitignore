@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.local
+.vercel/
+
+photo.png
+song.mp3
+.vercel
+.env*
