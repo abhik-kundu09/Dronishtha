@@ -1,114 +1,107 @@
-#  DroneShow
+# DroneShow
 
 ### A little piece of magic, delivered through the sky.
 
-DroneShow is an interactive, personalized digital experience that transforms a simple envelope into a cinematic surprise. Open the letter, watch a photograph come to life through a drone-inspired animation, and let the music and carefully timed messages tell the rest of the story.
+An interactive digital surprise that turns a simple envelope into a cinematic experience — blending animation, photography, music, and personal messages into one unforgettable reveal.
 
-Built to make a moment feel a little more unforgettable.
-
----
-
-## ✨ The Experience
-
-DroneShow is designed around a simple idea: **the best surprises should feel like an experience, not just a webpage.**
-
-The experience unfolds in stages:
-
-1. **The Envelope** — A minimal, interactive envelope invites the recipient to open their surprise.
-2. **The Reveal** — An animated transition begins, turning the experience into something unexpected.
-3. **The Drone Effect** — A photograph is transformed into a canvas-based visual animation inspired by a drone formation.
-4. **The Music** — Background music accompanies the visual reveal, with looping playback and a smooth fade-in.
-5. **The Message** — Timed messages appear to make the experience more personal.
-
-## 🎬 Preview
-
-> Add your screenshots or a short GIF here.
-
-<!-- Replace the placeholder below with your actual preview image -->
-<!-- ![DroneShow Preview](assets/preview.gif) -->
+<p align="center">
+  <a href="https://drone-show-six.vercel.app/">
+    <strong>✦ EXPERIENCE DRONESHOW ↗</strong>
+  </a>
+</p>
 
 ---
 
-## 🛠️ Tech Stack
+## ✦ The Idea
 
-| Technology | Purpose |
-|---|---|
+Some moments deserve more than a message.
+
+**DroneShow** is a personalized web experience built around the art of surprise. What begins as a simple envelope gradually unfolds into an animated visual reveal, accompanied by background music and carefully timed messages.
+
+It is designed to feel less like opening a website and more like opening a memory.
+
+## ✧ The Experience
+
+| Stage | Experience |
+|:---|:---|
+| **01 — The Envelope** | A minimal interactive envelope invites the recipient to begin. |
+| **02 — The Reveal** | A cinematic transition sets the experience in motion. |
+| **03 — The Formation** | A photograph transforms into a drone-inspired visual animation using HTML Canvas. |
+| **04 — The Soundtrack** | Background music plays with looping playback and a smooth fade-in. |
+| **05 — The Message** | Timed messages complete the personal experience. |
+
+---
+
+## ⚙ Technology
+
+| Technology | Role |
+|:---|:---|
 | HTML5 | Application structure |
-| CSS3 | Styling, animations and transitions |
+| CSS3 | Visual design, transitions and animations |
 | JavaScript | Interaction and animation logic |
-| HTML Canvas API | Image processing and visual effects |
-| Web Audio / HTML Audio | Background music playback |
-| Vercel | Hosting and serverless API deployment |
-| Supabase Storage | Private photo and music storage |
+| HTML Canvas API | Image processing and drone-inspired effects |
+| HTML Audio API | Background music and playback control |
+| Node.js | Server-side runtime |
+| Vercel | Hosting and serverless functions |
+| Supabase Storage | Private media storage |
 
-## 🏗️ Architecture
+---
 
-DroneShow uses a lightweight frontend with serverless authentication and private media delivery.
+## ◈ System Architecture
 
-```text
-                    Recipient
-                        |
-                        v
-                 Vercel Website
-                        |
-                        v
-                 Password Screen
-                        |
-                        v
-                 POST /api/unlock
-                        |
-                        v
-                Session Verification
-                        |
-                        v
-                 GET /api/assets
-                        |
-                        v
-              Verify Session Cookie
-                        |
-                        v
-               Supabase Private Bucket
-                   /          \
-                  v            v
-              Photo URL     Music URL
-                  \            /
-                   v          v
-                 Cinematic Experience
+DroneShow follows a lightweight serverless architecture. The frontend handles the experience, while Vercel API routes manage password verification, session validation, and secure media access.
+
+```mermaid
+flowchart TD
+    A["Recipient"] --> B["Vercel Website"]
+    B --> C["Password Screen"]
+    C -->|"POST /api/unlock"| D["Password Verification"]
+    D --> E["Signed Session Cookie"]
+    E -->|"GET /api/assets"| F["Session Verification"]
+    F --> G["Supabase Private Storage"]
+    G --> H["Signed Photo URL"]
+    G --> I["Signed Music URL"]
+    H --> J["Cinematic Experience"]
+    I --> J
 ```
 
-### Privacy & Access Control
+### Authentication & Media Delivery
 
-- Password-protected website access.
-- Password verification through a serverless API.
-- Session authentication using a signed cookie.
-- Private Supabase Storage bucket for media files.
-- Time-limited signed URLs for photo and music delivery.
-- Sensitive environment variables kept outside the frontend and Git repository.
+- Password verification is handled server-side through `/api/unlock`.
+- Successful authentication creates a signed session cookie.
+- `/api/assets` validates the session before granting media access.
+- Photo and music files remain in a private Supabase Storage bucket.
+- Time-limited signed URLs provide authorized access to the media.
+- Sensitive credentials are stored as environment variables, never in frontend code or the Git repository.
 
-**Note:** Password protection restricts access to the experience, but media delivered to an authorized browser can still be copied. Signed URLs are time-limited, not permanent protection against copying.
+**Privacy note:** Password protection restricts access to the experience, but cannot prevent an authorized browser from copying media it has received. Signed URLs limit their validity period; they do not guarantee permanent protection against copying.
 
-## 📁 Project Structure
+---
+
+## 📂 Project Structure
 
 ```text
 DroneShow/
 │
 ├── api/
-│   ├── unlock.js           # Password verification and session creation
-│   └── assets.js           # Authenticated media URL generation
+│   ├── unlock.js          # Password verification & session creation
+│   └── assets.js          # Authenticated media URL generation
 │
-├── index.html              # Main application interface
-├── style.css               # Visual design and animations
-├── script.js               # Interactions and drone animation
-├── config.js               # Application configuration
+├── index.html             # Main application interface
+├── style.css              # Styling, transitions & animations
+├── script.js              # Interactions & canvas animation
+├── config.js              # Application configuration
 │
-├── package.json            # Dependencies and project metadata
+├── package.json           # Dependencies & project metadata
 ├── package-lock.json
 ├── .gitignore
 │
 └── README.md
 ```
 
-## ⚙️ Getting Started
+---
+
+## 🚀 Run Locally
 
 ### Prerequisites
 
@@ -137,21 +130,20 @@ Create a `.env.local` file in the project root:
 ACCESS_PASSWORD=your_access_password
 SESSION_SECRET=your_long_random_secret
 SUPABASE_URL=your_supabase_project_url
-SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
+SUPABASE_SERVICE_ROLE_KEY=your_supabase_secret_key
 ```
 
-Never commit `.env.local` or expose the Supabase service-role key in frontend JavaScript.
+Keep this file private. Never commit it or expose the Supabase secret key in browser-side JavaScript.
 
 ### 4. Configure Supabase Storage
 
-1. Create a private bucket named `private-media`.
-2. Upload your photograph and background music.
-3. Ensure the object paths match those referenced by `api/assets.js`.
-4. Keep the bucket private.
+1. Create a bucket named `private-media`.
+2. Keep the bucket private.
+3. Upload the photograph as `photo.jpg`.
+4. Upload the background music as `bg-music.mp3`.
+5. Ensure both objects are stored directly inside the bucket and their paths match `api/assets.js`.
 
-### 5. Run locally
-
-Use the Vercel development server to test serverless API routes:
+### 5. Start the local server
 
 ```bash
 npx vercel dev
@@ -163,14 +155,54 @@ Open:
 http://localhost:3000
 ```
 
-> VS Code Live Server alone cannot execute the Vercel API routes.
+> **Note:** VS Code Live Server cannot execute Vercel serverless API routes. Use `vercel dev` to test authentication and private media delivery locally.
 
 ---
 
-## 🚀 Deployment
+## ☁ Deployment
 
-DroneShow can be deployed using GitHub and Vercel.
+DroneShow is deployed using GitHub, Vercel, and Supabase.
 
 1. Push the project to GitHub.
 2. Import the repository into Vercel.
-3. Configure
+3. Configure the required environment variables in Vercel Project Settings.
+4. Create the private Supabase bucket and upload the media files.
+5. Deploy the project and test the password-protected experience.
+
+### Required Environment Variables
+
+| Variable | Description |
+|:---|:---|
+| `ACCESS_PASSWORD` | Password required to enter the experience |
+| `SESSION_SECRET` | Secret used to sign session cookies |
+| `SUPABASE_URL` | Supabase project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-side Supabase secret key |
+
+---
+
+## 🔐 Security Considerations
+
+- Private media is not stored in the public GitHub repository.
+- Authentication and signed URL generation happen server-side.
+- The Supabase secret key is never intended for client-side use.
+- Session cookies are configured with `HttpOnly`, `Secure`, and `SameSite` attributes.
+- Media access is controlled through expiring signed URLs.
+
+---
+
+## ✦ A Final Note
+
+DroneShow started with a simple thought:
+
+**What if a surprise could feel like a little moment of magic?**
+
+A letter. A photograph. A soundtrack. A sky full of possibilities.
+
+Built with code, designed with care, and made for one unforgettable moment.
+
+---
+
+<p align="center">
+  <strong>DRONESHOW</strong><br/>
+  <sub>Not just a webpage. A moment worth remembering.</sub>
+</p>
