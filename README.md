@@ -119,8 +119,8 @@ DroneShow/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/DroneShow.git
-cd DroneShow
+git clone https://github.com/abhik-kundu09/Dronishtha.git
+cd Dronishtha
 ```
 
 ### 2. Install dependencies
